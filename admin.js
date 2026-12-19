@@ -3,7 +3,7 @@ import { getFirebase, loadRemoteCatalog, saveRemoteCatalog } from './firebase-cl
 
 const $ = selector => document.querySelector(selector);
 const clone = value => JSON.parse(JSON.stringify(value));
-const money = value => `${new Intl.NumberFormat('ar-LB').format(value)} ل.ل.`;
+const money = value => `${new Intl.NumberFormat('en-US').format(value)} L.L.`;
 const plain = item => item.name === 'كعكة سادة';
 const escapeHTML = value => String(value ?? '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[char]));
 const state = { menus: clone(MENU_DATA), meta: clone(MENU_META), menu: 'asruniyeh', query: '', category: 'كل الأقسام', editingImage: '', editingIndex: null };

@@ -17,7 +17,7 @@ const searchInput = document.querySelector('#searchInput');
 const resultCount = document.querySelector('#resultCount');
 const toast = document.querySelector('#toast');
 
-const money = value => `${new Intl.NumberFormat('ar-LB').format(value)} ل.ل.`;
+const money = value => `${new Intl.NumberFormat('en-US').format(value)} L.L.`;
 const isPlain = item => item.name === 'كعكة سادة';
 const displayPrice = (item, menuId = state.menu) => item.basePrice + (isPlain(item) ? 0 : MENU_META[menuId].surcharge);
 const normalize = value => value.trim().toLocaleLowerCase('ar');
@@ -43,7 +43,6 @@ function getVisibleItems() {
 
 function productCard(item) {
   const finalPrice = displayPrice(item);
-  const surchargeText = isPlain(item) ? 'سعر المنيو' : `+${new Intl.NumberFormat('ar-LB').format(MENU_META[state.menu].surcharge)}`;
   const image = item.image ? `<img src="${item.image}" alt="${item.name}" loading="lazy" />` : '<span class="photo-placeholder-icon" aria-hidden="true">✦</span><span class="photo-placeholder-text">صورة الصنف</span>';
   return `
     <article class="product-card">
@@ -57,7 +56,7 @@ function productCard(item) {
         <h3>${item.name}</h3>
         <p class="product-description">${item.description || 'الوصف يُضاف من لوحة الإدارة'}</p>
         <div class="product-bottom">
-          <div><strong>${money(finalPrice)}</strong><small>${surchargeText}</small></div>
+          <div><strong>${money(finalPrice)}</strong></div>
           <button class="info-button" type="button" data-info="${item.name}" aria-label="معلومات عن ${item.name}">＋</button>
         </div>
       </div>
@@ -67,7 +66,7 @@ function productCard(item) {
 
 function renderProducts() {
   const items = getVisibleItems();
-  resultCount.textContent = `${new Intl.NumberFormat('ar-LB').format(items.length)} صنف`;
+  resultCount.textContent = `${new Intl.NumberFormat('en-US').format(items.length)} صنف`;
   productGrid.innerHTML = items.length ? items.map(productCard).join('') : '<div class="empty-result">ما لقينا هالصنف. جرّب كلمة تانية أو اختار قسم مختلف.</div>';
   productGrid.querySelectorAll('.info-button').forEach(button => button.addEventListener('click', () => showToast(`وصف «${button.dataset.info}» رح يكون قابل للتعديل من الإدارة`)));
 }

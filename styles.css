@@ -63,3 +63,19 @@ body{background:radial-gradient(circle at 88% 0%,rgba(216,173,85,.14),transparen
 .photo-note-mark{background:var(--yellow)}
 .site-footer{padding-top:34px}
 @media(max-width:680px){.site-header{background:rgba(255,250,244,.96)}.hero{padding-top:50px}.hero-text{font-size:14px}.menu-section:before{top:-27px;font-size:10px}.product-card{border-radius:12px}.product-photo{height:132px}.product-info{padding:11px}.product-info h3{font-size:12px}}
+
+
+/* Kakeh Alsamadi — orange & white edition */
+:root{--paper:#fffdfb;--paper-deep:#fff1e8;--ink:#4b2516;--muted:#856b5a;--line:#f1d8c7;--accent:#f26a21;--yellow:#ffb347;--white:#fff;--shadow:0 24px 65px rgba(242,106,33,.14)}
+body{background:linear-gradient(180deg,#fff 0%,#fffaf7 52%,#fff1e7 100%)}
+.topline{background:var(--accent);color:#fff;height:34px}.topline i{background:#fff}
+.site-header{background:rgba(255,255,255,.94);border-bottom:1px solid #f5dfd0}.brand-symbol{background:var(--accent);box-shadow:5px 5px 0 var(--yellow)}
+.header-cta{border-color:var(--accent);color:var(--accent);background:#fff}.header-cta:hover{background:var(--accent);color:#fff}
+.kicker,.hero h1 em,.section-heading h2 em{color:var(--accent)}.hero-text,.heading-note{color:#806757}.primary-button{background:var(--accent);box-shadow:0 12px 26px rgba(242,106,33,.26)}.primary-button:hover{background:#d95514}
+.hero-art{filter:drop-shadow(0 24px 35px rgba(242,106,33,.14))}.art-back{background:linear-gradient(145deg,#ef5c1a,#ff9650);box-shadow:14px 16px 0 rgba(242,106,33,.12)}.art-front{background:linear-gradient(145deg,#fff0dc,#ffc27d);color:var(--ink);box-shadow:12px 15px 0 rgba(242,106,33,.15)}.art-sticker{background:var(--accent);box-shadow:8px 10px 0 rgba(242,106,33,.2)}.art-sticker b{color:#fff2de}.art-slice{background:#e9792a;box-shadow:inset 0 -11px rgba(151,63,18,.16),10px 14px 0 rgba(242,106,33,.14)}
+.intro-strip{background:#fff;border-color:var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 35px rgba(242,106,33,.06)}.intro-strip>div{border-color:var(--line)}.strip-number,.tab-index{color:var(--accent)}
+.menu-section:before{color:rgba(242,106,33,.16)}.menu-tabs{border-color:var(--line);background:#fff;border-radius:18px;overflow:hidden}.menu-tab:last-child{border-color:var(--line)}.menu-tab.active:after{background:var(--accent)}.menu-tab:hover{background:#fff6ef}
+.search-field{border-color:var(--line);box-shadow:0 8px 22px rgba(242,106,33,.08)}.category-chip{background:#fff;border-color:var(--line)}.category-chip:hover{border-color:var(--accent);color:var(--accent)}.category-chip.active{background:var(--accent);border-color:var(--accent)}
+.price-note i{background:var(--accent)}.product-card{border-color:#f1dfd3;box-shadow:0 8px 25px rgba(242,106,33,.07)}.product-card:hover{box-shadow:0 20px 38px rgba(242,106,33,.18)}.product-photo{background:linear-gradient(135deg,#ffcf9d,#f26a21)}.product-photo:before{background:rgba(184,68,10,.22)}.photo-badge{background:rgba(75,37,22,.8)}.product-tag{background:var(--yellow)}.product-category{color:var(--accent)}.info-button{color:var(--accent);border-color:var(--line)}.info-button:hover{background:var(--accent);border-color:var(--accent)}
+.photo-note{background:linear-gradient(120deg,#f26a21,#ff934c);box-shadow:0 20px 45px rgba(242,106,33,.2)}.photo-note-mark{background:#fff;color:var(--accent)}.photo-note a{color:#fff}.site-footer{border-color:var(--line)}
+@media(max-width:680px){.intro-strip{border-radius:14px}.menu-tabs{border-radius:14px}.product-card{border-radius:14px}}
