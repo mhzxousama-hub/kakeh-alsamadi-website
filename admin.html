@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#241813" />
+  <title>لوحة إدارة كعكة</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <section class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <a class="admin-brand" href="/"><span class="brand-symbol">ك</span><span><strong>كعكة</strong><small>لوحة الإدارة</small></span></a>
+      <p class="eyebrow">PRIVATE ACCESS</p><h1>دخول الإدارة</h1><p class="auth-intro">سجّل الدخول حتى تعدّل الأصناف والأسعار والصور والوصف.</p>
+      <form id="loginForm"><label>البريد الإلكتروني<input id="loginEmail" type="email" required autocomplete="email" placeholder="name@example.com" /></label><label>كلمة المرور<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" /></label><button class="save-button full" type="submit">دخول الإدارة <span>↗</span></button></form>
+      <p class="auth-error" id="authError"></p><small class="auth-note">الحساب يُنشأ من Firebase Authentication، وليس من هذه الصفحة.</small>
+    </div>
+  </section>
+
+  <div class="admin-layout" id="adminApp" hidden>
+    <aside class="sidebar">
+      <a class="admin-brand" href="/"><span class="brand-symbol">ك</span><span><strong>كعكة</strong><small>لوحة الإدارة</small></span></a>
+      <div class="side-label">إدارة المحتوى</div>
+      <nav class="side-nav"><button class="active" data-panel="products">الأصناف والأسعار <span>01</span></button><button data-panel="settings">قواعد الأسعار <span>02</span></button></nav>
+      <div class="side-bottom"><a href="/" target="_blank">عرض الموقع ↗</a><button id="logoutButton" type="button">تسجيل الخروج</button><small>الحفظ المشترك مفعّل عبر Firebase</small></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="topbar"><div><p class="eyebrow">K A K E H / ADMIN</p><h1>لوحة التحكم</h1></div><div class="top-actions"><span class="preview-pill live"><i></i> متصل بـ Firebase</span><button class="save-button" id="saveButton">حفظ التعديلات <span>✓</span></button></div></header>
+      <div class="preview-warning live-warning"><strong>الحفظ المشترك مفعّل:</strong> أي تعديل تحفظه من هنا سيظهر للزوار بعد تحديث الموقع.</div>
+
+      <section class="panel active" id="productsPanel">
+        <div class="stats-row"><div><span>كل الأصناف</span><strong id="totalProducts">0</strong></div><div><span>العصرونية</span><strong id="asruniyehProducts">0</strong></div><div><span>الطرابلسية</span><strong id="tripoliProducts">0</strong></div><div><span>آخر حفظ</span><strong id="lastSaved">—</strong></div></div>
+        <div class="section-head"><div><p class="eyebrow">CATALOG</p><h2>الأصناف والأسعار</h2><p>عدّل البيانات التي ستظهر للزوار. السعر هنا هو السعر الأساسي قبل الزيادة.</p></div><button class="add-button" id="addProductButton">＋ إضافة صنف</button></div>
+        <div class="menu-selector"><button class="active" data-menu="asruniyeh">كعكة العصرونية <small>+70,000</small></button><button data-menu="tripoli">الكعكة الطرابلسية <small>+35,000</small></button></div>
+        <div class="filters"><label class="search"><span>⌕</span><input id="adminSearch" placeholder="دوّر على اسم الصنف أو القسم" /></label><select id="categoryFilter"><option>كل الأقسام</option></select></div>
+        <div class="products-grid" id="adminProducts"></div>
+      </section>
+
+      <section class="panel" id="settingsPanel">
+        <div class="section-head"><div><p class="eyebrow">PRICING RULES</p><h2>قواعد الأسعار</h2><p>الزيادة تُطبّق تلقائياً على كل صنف ما عدا «كعكة سادة».</p></div></div>
+        <div class="settings-grid"><article class="rule-card red"><span class="rule-index">01</span><h3>كعكة العصرونية</h3><label>قيمة الزيادة <div class="number-input"><input id="asruniyehSurcharge" type="number" min="0" step="1000" /><b>ل.ل.</b></div></label><p>مثال: زعتر وزيت = السعر الأساسي + الزيادة.</p></article><article class="rule-card yellow"><span class="rule-index">02</span><h3>الكعكة الطرابلسية</h3><label>قيمة الزيادة <div class="number-input"><input id="tripoliSurcharge" type="number" min="0" step="1000" /><b>ل.ل.</b></div></label><p>كعكة سادة تبقى دائماً على سعرها الأساسي.</p></article></div>
+        <div class="settings-note"><strong>قاعدة الاستثناء</strong><span>أي صنف اسمه «كعكة سادة» لا يأخذ زيادة، مهما كان نوع القائمة.</span></div>
+        <button class="reset-button" id="resetButton">إرجاع بيانات المنيو الأصلية</button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="productDialog"><form id="productForm"><div class="dialog-top"><div><p class="eyebrow">PRODUCT EDITOR</p><h2 id="dialogTitle">تعديل صنف</h2></div><button type="button" class="close-dialog" id="closeDialog">×</button></div><div class="form-grid"><label>اسم الصنف<input id="productName" required /></label><label>السعر الأساسي<input id="productPrice" type="number" min="0" step="1000" required /></label><label>القسم<input id="productCategory" required placeholder="مثلاً: الأجبان" /></label><label>التاغ<select id="productTag"><option value="">بدون تاغ</option><option value="دوبل">دوبل</option><option value="إكسترا">إكسترا</option></select></label></div><label>الوصف <textarea id="productDescription" rows="3" placeholder="اكتب شرحاً قصيراً عن الصنف..."></textarea></label><label>صورة الصنف <input id="productImage" type="file" accept="image/*" /><small class="field-note">تُضغط الصورة قبل حفظها.</small></label><div class="image-preview" id="imagePreview">مكان صورة الصنف</div><div class="dialog-actions"><button type="button" class="cancel-button" id="cancelDialog">إلغاء</button><button type="submit" class="save-button">حفظ الصنف <span>✓</span></button></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
